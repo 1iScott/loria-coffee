@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loria, After Hours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Hanken+Grotesk:wght@300;400;500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000000;
+  --beige:#c8b298;
+  --taupe:#75655a;
+  --cream:#ede6dc;
+  --green:#006837;
+  --line:#2a2521;
+  --serif:"Gilda Display",Georgia,serif;
+  --sans:"Hanken Grotesk",system-ui,sans-serif;
+  --ar:"Amiri",serif;
+  --ease:cubic-bezier(.22,.8,.2,1);
+  --gutter:clamp(16px,5vw,80px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--cream);font-family:var(--sans);font-weight:300;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--beige);outline-offset:5px}
+.ar{font-family:var(--ar);direction:rtl}
+
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:20px var(--gutter);mix-blend-mode:difference;color:#fff}
+.nav svg{width:80px;fill:#fff}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:15px}
+.nav a{text-decoration:none;opacity:.8}
+.nav a:hover{opacity:1}
+
+/* ---------- hero: a dark room, a light that follows you ---------- */
+.hero{position:relative;height:100svh;min-height:600px;display:grid;place-items:center;overflow:hidden;--x:50%;--y:45%}
+.hero .pat{position:absolute;inset:-40px;background:url(assets/pat-small-onBlack.svg) 0 0/88px auto;filter:brightness(3.4);
+  -webkit-mask-image:radial-gradient(circle 340px at var(--x) var(--y),#000 0%,rgba(0,0,0,.35) 45%,transparent 75%);
+          mask-image:radial-gradient(circle 340px at var(--x) var(--y),#000 0%,rgba(0,0,0,.35) 45%,transparent 75%)}
+.hero .glow{position:absolute;inset:0;background:radial-gradient(circle 520px at var(--x) var(--y),rgba(200,178,152,.12),transparent 70%);pointer-events:none}
+.hero-inner{position:relative;text-align:center;width:min(100% - 32px,900px)}
+.hero h1 svg{width:min(78vw,640px);fill:var(--beige);clip-path:inset(0 100% 0 0);animation:ink 2.4s .3s var(--ease) forwards}
+@keyframes ink{to{clip-path:inset(0 0 0 0)}}
+.mirror{display:grid;grid-template-columns:1fr 1px 1fr;gap:28px;align-items:center;margin-top:36px;opacity:0;animation:fade 1.2s 2.2s ease forwards}
+.mirror p{font-size:clamp(16px,1.5vw,19px);color:#bfb5a8}
+.mirror .en{text-align:right;font-family:var(--serif);font-size:clamp(18px,1.7vw,22px)}
+.mirror .ar{text-align:right;font-size:clamp(20px,1.9vw,25px)}
+.mirror span{height:64px;background:var(--taupe)}
+@keyframes fade{to{opacity:1}}
+.hint{position:absolute;bottom:26px;left:50%;translate:-50% 0;font-size:13px;color:var(--taupe);opacity:0;animation:fade 1s 3s forwards}
+
+/* ---------- plates ---------- */
+section{padding:clamp(80px,11vw,160px) var(--gutter)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.5vw,76px);line-height:1.05;color:var(--cream)}
+h2 + .ar{display:block;color:var(--beige);font-size:clamp(22px,2.4vw,32px);margin-top:6px;text-align:left}
+.plates{padding-inline:0;overflow:hidden;overflow:clip}
+.plates header{padding:0 var(--gutter);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.arrows{display:flex;gap:12px}
+.arrows button{width:56px;height:56px;border-radius:50%;background:none;border:1px solid var(--taupe);color:var(--cream);font-size:20px;cursor:pointer;transition:border-color .3s,background .3s}
+.arrows button:hover{border-color:var(--beige);background:#15110e}
+.table{position:relative;height:clamp(380px,46vw,600px);margin-top:48px;touch-action:pan-y;cursor:grab}
+.plate{position:absolute;top:50%;left:50%;width:clamp(220px,30vw,420px);aspect-ratio:1;border-radius:50%;background:#fff;overflow:hidden;
+  box-shadow:0 0 0 10px #f3efe9,0 40px 80px -20px rgba(200,178,152,.25);
+  transform:translate(-50%,-50%) translateX(calc(var(--o) * min(34vw,460px))) scale(calc(1 - min(1, var(--a)) * .42)) rotate(calc(var(--o) * 24deg + var(--spin) * 1deg));
+  opacity:calc(1 - min(1, var(--a) - 0.4) * 1);filter:brightness(calc(1 - min(1, var(--a)) * .55));
+  transition:transform 1s var(--ease),opacity .8s,filter .8s;z-index:calc(10 - var(--a))}
+.plate img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.caption{text-align:center;margin-top:28px;min-height:90px}
+.caption b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,36px)}
+.caption .ar{color:var(--beige);font-size:22px}
+.caption b,.caption .ar{transition:opacity .4s}
+.caption.swap b,.caption.swap .ar{opacity:0}
+
+/* ---------- menu, mirrored ---------- */
+.menu{max-width:1040px;margin:0 auto}
+.menu h2{text-align:center}
+.menu h2 + .ar{text-align:center}
+.group{margin-top:64px}
+.group h3{font-family:var(--sans);font-weight:400;font-size:15px;color:var(--taupe);display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
+.group h3 .ar{font-size:18px}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.row b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2vw,26px)}
+.row i{border-bottom:1px dotted #4a4038;transform:translateY(-6px);transform-origin:left;transition:transform .6s var(--ease)}
+.row .ar{font-size:clamp(20px,2vw,25px);color:var(--beige)}
+.row small{grid-column:1/-1;color:#9c9187;font-size:15px;margin-top:-4px}
+
+/* ---------- visit ---------- */
+.visit{display:grid;grid-template-columns:1fr auto;gap:var(--gutter);align-items:center;border-top:1px solid var(--line)}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--cream);border:1px solid var(--line);padding:8px 16px;border-radius:999px;margin-top:28px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--taupe)}
+.status.open::before{background:#2fb36b;box-shadow:0 0 0 4px rgba(0,104,55,.45)}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin-top:28px}
+.visit dt{color:var(--taupe)}
+.qr{width:200px;background:#fff;padding:14px;border-radius:14px;text-align:center;color:#000;font-size:13px}
+.qr img{margin-bottom:8px}
+footer{padding:32px var(--gutter);display:flex;justify-content:space-between;align-items:center;color:var(--taupe);font-size:14px;border-top:1px solid var(--line);flex-wrap:wrap;gap:12px}
+footer svg{width:70px;fill:var(--beige)}
+
+.reveal{opacity:0;transition:opacity 1.2s ease}
+.reveal.in{opacity:1}
+
+@media (max-width:760px){
+  .mirror{grid-template-columns:1fr;gap:14px}
+  .mirror span{display:none}
+  .mirror .en,.mirror .ar{text-align:center}
+  .visit{grid-template-columns:1fr}
+  .nav ul{gap:16px}
+  .nav li.hide-sm{display:none}
+  .plate{transform:translate(-50%,-50%) translateX(calc(var(--o) * 62vw)) scale(calc(1 - min(1, var(--a)) * .35)) rotate(calc(var(--o) * 24deg + var(--spin) * 1deg))}
+}
+@media (hover:none){.hero{--x:50%;--y:42%}}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<script src="assets/loria-symbol.js"></script>
+
+<header class="nav">
+  <a href="#top" aria-label="Loria home"><svg viewBox="0 0 318.59 133.95"><use href="#loria"/></svg></a>
+  <nav><ul>
+    <li><a href="#plates">Sweets</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li class="hide-sm"><a href="index.html">All themes</a></li>
+  </ul></nav>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero" style="padding:0">
+    <div class="pat" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1><svg viewBox="0 0 318.59 133.95" role="img" aria-label="Loria"><use href="#loria"/></svg></h1>
+      <div class="mirror">
+        <p class="en">Where authentic flavor meets calm ambiance to create an exceptional moment.</p>
+        <span aria-hidden="true"></span>
+        <p class="ar" lang="ar">حيث يجتمع الطعم الأصيل مع الأجواء الهادئة ليصنع لحظة استثنائية</p>
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true">Move around. The room is darker than it looks.</p>
+  </section>
+
+  <section class="plates" id="plates">
+    <header>
+      <div><h2 class="reveal">Tonight's plates</h2><span class="ar reveal" lang="ar">أطباق الليلة</span></div>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="Previous plate">&larr;</button>
+        <button type="button" id="next" aria-label="Next plate">&rarr;</button>
+      </div>
+    </header>
+    <div class="table" id="table" tabindex="0" aria-roledescription="carousel" aria-label="Sweets. Use the arrow keys to change plate.">
+      <div class="plate"><img src="assets/tiramisu.jpg" alt="Tiramisu"></div>
+      <div class="plate"><img src="assets/caramel-plate.jpg" alt="Caramel cheesecake bar"></div>
+      <div class="plate"><img src="assets/brownie-nut.jpg" alt="Walnut fudge brownie"></div>
+      <div class="plate"><img src="assets/cheesecake.jpg" alt="Almond baked cheesecake"></div>
+      <div class="plate"><img src="assets/pecan-plate.jpg" alt="Pecan caramel slice"></div>
+      <div class="plate"><img src="assets/coconut.jpg" alt="Coconut snow cake"></div>
+      <div class="plate"><img src="assets/basbousa.jpg" alt="Basbousa with cream"></div>
+      <div class="plate"><img src="assets/mango.jpg" alt="Mango cream cake"></div>
+    </div>
+    <div class="caption" id="caption" aria-live="polite"><b></b><span class="ar" lang="ar"></span></div>
+  </section>
+
+  <section id="menu">
+    <div class="menu">
+      <h2 class="reveal">The menu</h2><span class="ar reveal" lang="ar">المنيو</span>
+      <div class="group">
+        <h3><span>Coffee</span><span class="ar" lang="ar">القهوة</span></h3>
+        <div class="row reveal"><b>Espresso</b><i></i><span class="ar" lang="ar">إسبريسو</span><small>Double shot of the house blend</small></div>
+        <div class="row reveal"><b>Spanish latte</b><i></i><span class="ar" lang="ar">سبانش لاتيه</span><small>Espresso, condensed milk, steamed milk</small></div>
+        <div class="row reveal"><b>Flat white</b><i></i><span class="ar" lang="ar">فلات وايت</span><small>Ristretto with silky milk</small></div>
+        <div class="row reveal"><b>V60</b><i></i><span class="ar" lang="ar">في ٦٠</span><small>Single origin, brewed by hand</small></div>
+        <div class="row reveal"><b>Cold brew</b><i></i><span class="ar" lang="ar">كولد برو</span><small>Steeped 18 hours, over ice</small></div>
+        <div class="row reveal"><b>Saudi coffee</b><i></i><span class="ar" lang="ar">قهوة سعودية</span><small>Cardamom and saffron, served with dates</small></div>
+      </div>
+      <div class="group">
+        <h3><span>Sweets</span><span class="ar" lang="ar">الحلويات</span></h3>
+        <div class="row reveal"><b>Tiramisu</b><i></i><span class="ar" lang="ar">تيراميسو</span></div>
+        <div class="row reveal"><b>Pecan caramel slice</b><i></i><span class="ar" lang="ar">كيكة البيكان بالكراميل</span></div>
+        <div class="row reveal"><b>Basbousa with cream</b><i></i><span class="ar" lang="ar">بسبوسة بالقشطة</span></div>
+        <div class="row reveal"><b>Chocolate chip cookie</b><i></i><span class="ar" lang="ar">كوكيز الشوكولاتة</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div>
+      <h2 class="reveal">Open late</h2><span class="ar reveal" lang="ar">نسهر معكم</span>
+      <div><span class="status" id="status">Daily, 7:00 am to 1:00 am</span></div>
+      <dl>
+        <dt>Address</dt><dd>Add your street and district here</dd>
+        <dt>Hours</dt><dd>Daily, 7:00 am to 1:00 am</dd>
+      </dl>
+    </div>
+    <figure class="qr"><img src="assets/menu-qr.png" alt="QR code that opens the Loria menu"><figcaption>Scan for the full menu</figcaption></figure>
+  </section>
+</main>
+<footer>
+  <svg viewBox="0 0 318.59 133.95" role="img" aria-label="Loria"><use href="#loria"/></svg>
+  <span>Loria Specialty Coffee</span>
+  <span class="ar" lang="ar">لوريا للقهوة المختصة</span>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // spotlight follows the pointer, easing behind it
+  const hero = document.getElementById('hero');
+  let tx = innerWidth / 2, ty = innerHeight * .45, cx = tx, cy = ty;
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; });
+  (function loop(){
+    cx += (tx - cx) * (reduce ? 1 : .08); cy += (ty - cy) * (reduce ? 1 : .08);
+    hero.style.setProperty('--x', cx.toFixed(1) + 'px'); hero.style.setProperty('--y', cy.toFixed(1) + 'px');
+    requestAnimationFrame(loop);
+  })();
+
+  // plates
+  const names = [
+    ['Tiramisu','تيراميسو'],['Caramel cheesecake bar','تشيز كيك الكراميل'],['Walnut fudge brownie','براوني بالجوز'],
+    ['Almond baked cheesecake','تشيز كيك باللوز'],['Pecan caramel slice','كيكة البيكان بالكراميل'],['Coconut snow cake','كيكة جوز الهند'],
+    ['Basbousa with cream','بسبوسة بالقشطة'],['Mango cream cake','كيكة المانجو']];
+  const plates = [...document.querySelectorAll('.plate')];
+  const cap = document.getElementById('caption');
+  const N = plates.length;
+  let i = 0, spin = 0;
+  function render(){
+    plates.forEach((p, k) => {
+      let o = k - i; if (o > N / 2) o -= N; if (o < -N / 2) o += N;
+      p.style.setProperty('--o', o); p.style.setProperty('--a', Math.abs(o));
+      p.style.setProperty('--spin', spin);
+      p.style.visibility = Math.abs(o) > 2 ? 'hidden' : 'visible';
+      p.setAttribute('aria-hidden', o !== 0);
+    });
+    cap.classList.add('swap');
+    setTimeout(() => { cap.querySelector('b').textContent = names[i][0]; cap.querySelector('.ar').textContent = names[i][1]; cap.classList.remove('swap'); }, 250);
+  }
+  const go = d => { i = (i + d + N) % N; spin += d * -40; render(); };
+  document.getElementById('prev').onclick = () => go(-1);
+  document.getElementById('next').onclick = () => go(1);
+  const table = document.getElementById('table');
+  table.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+  let sx = null;
+  table.addEventListener('pointerdown', e => { sx = e.clientX; });
+  addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); });
+  plates.forEach((p, k) => p.addEventListener('click', () => { let o = k - i; if (o > N / 2) o -= N; if (o < -N / 2) o += N; if (o) go(o); }));
+  render();
+
+  // open now?
+  const h = new Date().getHours();
+  const open = h >= 7 || h < 1;
+  const st = document.getElementById('status');
+  st.textContent = open ? 'Open now, until 1:00 am' : 'Closed now, opens at 7:00 am';
+  st.classList.toggle('open', open);
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.reveal').forEach((el, k) => { el.style.transitionDelay = (k % 5) * 90 + 'ms'; io.observe(el); });
+})();
+</script>
+</body>
+</html>
