@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loria Website Themes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&family=Gilda+Display&display=swap" rel="stylesheet">
+<style>
+:root{--green:#006837;--ink:#000;--beige:#c8b298;--taupe:#75655a;--paper:#fff;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Jost",system-ui,sans-serif;font-weight:300;background:var(--paper);color:var(--ink);padding:clamp(24px,5vw,72px) clamp(16px,5vw,72px)}
+header{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+header svg{width:150px}
+header p{max-width:46ch;color:var(--taupe);font-size:18px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+a.card{display:block;text-decoration:none;color:inherit}
+.swatch{aspect-ratio:4/5;position:relative;overflow:hidden;display:grid;place-items:center;transition:transform .6s var(--ease)}
+a.card:hover .swatch{transform:translateY(-6px)}
+.swatch svg{width:62%;position:relative}
+.s1{background:var(--green) url(assets/pat-small-onGreen.svg) 0 0/80px auto}
+.s1 svg{fill:#fff}
+.s2{background:#fff;border:1px solid #e7e1d9;align-content:start;padding-top:22%}
+.s2 b{font-family:"Bricolage Grotesque";font-weight:800;font-variation-settings:"wdth" 78;font-size:clamp(40px,5vw,72px);line-height:.86;letter-spacing:-.03em;text-align:left;width:80%}
+.s2 i{position:absolute;left:0;right:0;height:var(--h);bottom:var(--b);background:var(--c)}
+.s3{background:#000}
+.s3::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(200,178,152,.18),transparent 55%)}
+.s3 svg{fill:var(--beige)}
+h2{font-weight:400;font-size:24px;margin-top:20px}
+.card p{color:var(--taupe);margin-top:6px;line-height:1.5;max-width:40ch}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.swatch{aspect-ratio:16/10}}
+</style>
+</head>
+<body>
+<script src="assets/loria-symbol.js"></script>
+<header>
+  <svg viewBox="0 0 318.59 133.95" role="img" aria-label="Loria"><use href="#loria"/></svg>
+  <p>Three directions for the Loria Specialty Coffee website. Each uses the brand logo, colors and L pattern, and has its own signature animation.</p>
+</header>
+<div class="grid">
+  <a class="card" href="theme-1-wrap.html">
+    <div class="swatch s1"><svg viewBox="0 0 318.59 133.95"><use href="#loria"/></svg></div>
+    <h2>The Wrap</h2>
+    <p>The site is Loria's green pattern paper. The logo draws itself by hand, then a sweet lands on a sheet of wrapping paper.</p>
+  </a>
+  <a class="card" href="theme-2-layers.html">
+    <div class="swatch s2"><b>Made in layers.</b>
+      <i style="--h:12px;--b:84px;--c:var(--beige)"></i><i style="--h:18px;--b:56px;--c:var(--taupe)"></i><i style="--h:30px;--b:0;--c:#000"></i></div>
+    <h2>Layers</h2>
+    <p>Bold and modern. As you scroll, each cake is labelled layer by layer, like a pastry chef's drawing.</p>
+  </a>
+  <a class="card" href="theme-3-after-hours.html">
+    <div class="swatch s3"><svg viewBox="0 0 318.59 133.95"><use href="#loria"/></svg></div>
+    <h2>After Hours</h2>
+    <p>The calm, late-night Loria. A soft light follows your cursor, and sweets are served on turning plates.</p>
+  </a>
+</div>
+</body>
+</html>
